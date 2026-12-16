@@ -16,6 +16,13 @@ Aplikasi web satu halaman untuk mencatat dan memantau tugas pribadi. Dibangun de
 - Badge prioritas: Tinggi merah, Sedang kuning, Rendah hijau.
 - Jika hasil filter kosong tampilkan pesan.
 
+### Iterasi 3 - Pencarian Tugas
+- Search bar di dalam `TaskList.jsx` (state `keyword`).
+- Pencarian pada `title`, tidak peka huruf besar/kecil.
+- Berlaku bersamaan dengan filter status (kedua kondisi harus terpenuhi).
+- Tidak ada perubahan pada kontrak data maupun nama props.
+- Jika tidak ada hasil tampilkan: "Tidak ada tugas yang cocok."
+
 ## 3. Kontrak Data
 ```json
 { "id": 1734230000000, "title": "Menulis laporan", "priority": "Tinggi", "completed": false }
