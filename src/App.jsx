@@ -1,7 +1,8 @@
-// src/App.jsx (Iterasi 1)
+// src/App.jsx
 import { useState, useEffect } from 'react';
 import './App.css';
 import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
 
 function App() {
   const [tasks, setTasks] = useState(() => {
@@ -18,6 +19,12 @@ function App() {
   const handleAddTask = (newTask) => {
     setTasks([...tasks, newTask]);
   };
+  const handleToggleTask = (id) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
+  };
+  const handleDeleteTask = (id) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
 
   return (
     <div className="wadah">
@@ -28,7 +35,14 @@ function App() {
       <section className="kartu">
         <h2>Tambah Tugas Baru</h2>
         <TaskForm onAddTask={handleAddTask} />
-        <p>Total tugas tersimpan di localStorage: {tasks.length}</p>
+      </section>
+      <section className="kartu">
+        <h2>Daftar Tugas</h2>
+        <TaskList
+          tasks={tasks}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
+        />
       </section>
     </div>
   );
